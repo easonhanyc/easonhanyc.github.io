@@ -3,7 +3,7 @@
  * built site so they cannot quietly creep back.
  *
  *   Home, first screen (1440×900)   words, links and buttons, raised surfaces
- *   Home, phone (390×844)           who/pitch/seeking on the first screen, the
+ *   Home, phone (390×844)           who and pitch on the first screen, the
  *                                   first project within a screen and a half,
  *                                   and the page's total length
  *   Every page                      six text sizes, three greys and green,
@@ -76,12 +76,12 @@ const settle = async (page) => {
   const phone = await page.evaluate(() => {
     const bottom = (s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom);
     return {
-      opening: Math.max(bottom('.hero-name'), bottom('.hero-pitch'), bottom('.hero-seek')),
+      opening: Math.max(bottom('.hero-name'), bottom('.hero-pitch')),
       project: Math.round(document.querySelector('.feat-t').getBoundingClientRect().top),
       length: document.documentElement.scrollHeight, vh: innerHeight,
     };
   });
-  phone.opening <= phone.vh ? ok('name, pitch and seeking line fit the first screen') : bad(`the opening runs to ${phone.opening}px on an ${phone.vh}px screen`);
+  phone.opening <= phone.vh ? ok('name and pitch fit the first screen') : bad(`the opening runs to ${phone.opening}px on an ${phone.vh}px screen`);
   phone.project <= phone.vh * 1.5 ? ok(`the first project starts at ${phone.project}px, within a screen and a half`) : bad(`the first project starts at ${phone.project}px, past a screen and a half`);
   phone.length <= LIMIT.phoneLength ? ok(`the page is ${phone.length}px long (limit ${LIMIT.phoneLength})`) : bad(`the page is ${phone.length}px long, over the limit of ${LIMIT.phoneLength}`);
   await page.close();

@@ -1,8 +1,6 @@
 ---
 const path = Astro.url.pathname;
 const is = (p: string) => path === p || (p !== '/' && path.startsWith(p));
-// The home page's opening section already says this, right under the nav.
-const home = path === '/';
 const links = [
   ['/work', 'Work'],
   ['/artifacts', 'Artifacts'],
@@ -14,7 +12,6 @@ const links = [
 <header class="hdr">
   <nav class="pill" aria-label="Primary">
     <a class="sig" href="/">Eason Han</a>
-    {!home && <span class="st"><span class="dot"></span>Open to Summer 2027 PM internships</span>}
     <div class="navlinks">
       {links.map(([href, label]) => (
         <a href={href} aria-current={is(href) ? 'page' : undefined}>{label}</a>
@@ -40,7 +37,6 @@ const links = [
   }
   .sig{font:600 var(--t-body)/1 var(--f-sans); letter-spacing:-.02em; color:var(--ink); white-space:nowrap; flex-shrink:0}
   .sig:hover{text-decoration:none; color:var(--accent)}
-  .st{font-size:var(--t-small); color:var(--ink-2); white-space:nowrap}
   .navlinks{display:flex; align-items:center; gap:2px; margin-left:auto; min-width:0}
   .navlinks a{
     font-size:var(--t-small); font-weight:500; color:var(--ink-2); padding:10px 14px; border-radius:999px; white-space:nowrap;
@@ -55,7 +51,6 @@ const links = [
   }
   .themebtn:hover{color:var(--ink); border-color:var(--ink)}
 
-  @media (max-width:900px){ .st{display:none} }
   @media (max-width:640px){
     .hdr{top:8px; margin-top:8px; padding-inline:12px}
     .pill{min-height:52px; gap:8px; padding:5px 5px 5px 16px}

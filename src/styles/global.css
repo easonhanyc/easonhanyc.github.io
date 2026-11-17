@@ -164,7 +164,6 @@ h3{font:600 var(--t-sub)/1.25 var(--f-sans); letter-spacing:-.02em}
 .lede{font-size:var(--t-sub); line-height:1.5; color:var(--ink-2); max-width:46ch; margin:0 0 32px; letter-spacing:-.005em}
 .sub{font-size:var(--t-body); line-height:1.6; color:var(--ink-2); max-width:52ch; margin:0 0 28px}
 .lede strong,.sub strong{color:var(--ink); font-weight:600}
-.dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); vertical-align:1px; margin-right:10px}
 
 /* A page opens with one label, one headline and one supporting line. */
 .pagehead{padding-top:clamp(48px,7vw,104px); margin-bottom:clamp(36px,5vw,72px)}
@@ -383,7 +382,6 @@ h3{font:600 var(--t-sub)/1.25 var(--f-sans); letter-spacing:-.02em}
 .hero-name{font:600 var(--t-sub)/1.2 var(--f-sans); letter-spacing:-.02em; margin:0}
 .hero-name span{display:block; font-weight:400; color:var(--ink-3)}
 .hero-name i{display:none; font-style:normal}
-.hero-seek{margin:0; font-size:var(--t-small); font-weight:600; color:var(--accent)}
 .hero-photo{
   grid-area:photo; display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 22%;
   border-radius:var(--r); border:1px solid var(--rule); background:var(--bg-2);
