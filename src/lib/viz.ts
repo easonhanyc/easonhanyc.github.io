@@ -22,6 +22,10 @@ export const viz: Record<string, string> = {
   'secure-networking-tracker': `<svg viewBox="0 0 200 46" aria-hidden="true"><rect x="4" y="6" width="192" height="34" rx="3" ${L} stroke-dasharray="4 4"/><rect x="16" y="13" width="168" height="20" rx="2" ${L}/><rect x="28" y="18" width="144" height="10" rx="2" ${G}/></svg>`,
   // the gain is real, but it is measured against a floor that barely plays
   'pacman-dqn': `<svg viewBox="0 0 200 46" aria-hidden="true"><rect x="4" y="10" width="52" height="11" rx="2" ${F}/><rect x="4" y="27" width="110" height="11" rx="2" fill="var(--gold)"/><path d="M124 15 L196 15" ${L} stroke-dasharray="2 4"/><path d="M124 32 L196 32" ${L} stroke-dasharray="2 4"/></svg>`,
+  // many of my own pages, and an answer that points back at the one it used
+  'personal-wiki': `<svg viewBox="0 0 200 46" aria-hidden="true">${[0,1,2,3].map((i)=>`<rect x="${4+i*22}" y="10" width="16" height="26" rx="2" ${i===2?G:F}/>`).join('')}<path d="M114 23 L98 23" ${L}/><rect x="120" y="10" width="76" height="26" rx="3" ${L}/><path d="M129 19 L186 19 M129 27 L162 27" ${L}/><rect x="168" y="23.5" width="18" height="7" rx="2" fill="var(--gold)"/></svg>`,
+  // the same model four times; the gold bar is the one where only the text changed
+  'custom-llm': `<svg viewBox="0 0 200 46" aria-hidden="true">${[20,34,36,40].map((n,i)=>`<rect x="4" y="${4+i*10}" width="192" height="7" rx="2" fill="currentColor" fill-opacity=".1"/><rect x="4" y="${4+i*10}" width="${n*4}" height="7" rx="2" ${i===1?'fill="var(--gold)"':F}/>`).join('')}</svg>`,
   // sparse categories keep themselves sparse
   'datafest-2023': `<svg viewBox="0 0 200 46" aria-hidden="true"><circle cx="100" cy="23" r="18" ${L}/><circle cx="100" cy="23" r="9" ${G} stroke-dasharray="2 4"/><path d="M100 1 l6 5 -6 5 z" fill="var(--gold)"/></svg>`,
   // speed rises to a peak, falls, and only partly recovers

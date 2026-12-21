@@ -24,13 +24,14 @@ metrics:
     l: "Berkeley classmates only"
 links: 
   live: "https://tripmatch-app.github.io/"
+  demo: "https://tripmatch-app.github.io/demo/"
   code: "https://github.com/tripmatch-app/tripmatch-app.github.io"
   prd: "/artifacts/tripmatch-prd"
 featured: true
 order: 1
 ---
 
-**Timeline:** August 22–27, 2026
+**Timeline:** August 22–27, 2026 · **Demo added:** November 2026, <a href="https://tripmatch-app.github.io/demo/" target="_blank" rel="noopener noreferrer" aria-label="open the demo, no sign-in needed (opens in a new tab)">open it without signing in</a>
 
 > **The 30-second version.** Six days from PRD to a public, verified rides board for the Haas class — problem framing, flow design, front end, API, and two feedback-driven iteration cycles, done alone. The part worth reading is the launch-hardening round, which caught three defects that would have broken the product inside its own expected load, before a single real user hit them. The nastiest of them was caused by the distribution channel the product depends on.
 
@@ -189,7 +190,16 @@ The honest caveat I'd give in an interview: there is **no pre-existing baseline*
 
 ---
 
-## 7. What I'd do differently
+## 7. A demo anyone can open
+
+The Berkeley-only sign-in protects the people on the board. It also shuts out everyone else, including anyone reading this page.
+
+The demo solves that without loosening the gate. It runs the production API code, unmodified, inside the visitor's browser, against a private database filled with invented trips. A full car refuses another passenger because the real rule refuses it, not because a mock-up was drawn that way. You can switch between a student, a driver and an admin to see each side.
+
+Two choices kept it honest. **A bar on every page says the data is invented,** so nobody mistakes 26 sample trips for real usage. And **nothing leaves the browser,** so the live board can't be touched. A further 21 automated checks confirm that the sample data still fits the real database, so a later change to the product can't quietly break the demo.
+
+
+## 8. What I'd do differently
 
 - **I should have designed the storage layer for the launch load, not the prototype load.** The rebuild cost a full day under time pressure. Choosing the JSON-blob store was the right call for a two-day prototype and the wrong one to carry toward a 400-person launch — and I didn't re-examine it until launch prep forced me to.
 - **The in-app browser failure should have been caught in the PRD, not in production.** I wrote "distribution is a WhatsApp link" as a *goal* and never traced it through to "therefore auth must work inside WhatsApp's browser." The insight is that distribution channel choices are technical constraints, not just growth decisions.
@@ -204,7 +214,8 @@ The honest caveat I'd give in an interview: there is **no pre-existing baseline*
 |---|---|
 | [Product Requirements Document](/artifacts/tripmatch-prd) | Problem framing, what it will not build, user stories, P0/P1/P2 requirements with acceptance criteria, success metrics, open questions |
 | [Infrastructure & scalability analysis](/artifacts/tripmatch-infrastructure) | The pre-launch architecture review — what would have broken, at what load, and the mitigation |
-| <a href="https://tripmatch-app.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Live product (opens in a new tab)">Live product</a> | The shipped app |
-| <a href="https://github.com/tripmatch-app/tripmatch-app.github.io" target="_blank" rel="noopener noreferrer" aria-label="Source repository (opens in a new tab)">Source repository</a> | 34 commits, 168 automated checks, deploy runbook |
+| <a href="https://tripmatch-app.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Live product (opens in a new tab)">Live product</a> | The shipped app (Berkeley sign-in) |
+| <a href="https://tripmatch-app.github.io/demo/" target="_blank" rel="noopener noreferrer" aria-label="Demo (opens in a new tab)">Demo</a> | The same app on sample data, no sign-in |
+| <a href="https://github.com/tripmatch-app/tripmatch-app.github.io" target="_blank" rel="noopener noreferrer" aria-label="Source repository (opens in a new tab)">Source repository</a> | Front end, API, 189 automated checks, deploy runbook |
 
 ---

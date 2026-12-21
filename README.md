@@ -29,7 +29,7 @@ dark. Three greys for text and one accent, green. The rules are written at the t
 ```
 src/content/
   projects/*.md     title, summary, role, period, badges, tags[],
-                    metrics[{n,l}], links{live,code,prd}, featured, order
+                    metrics[{n,l}], links{live,demo,code,prd}, featured, order
   artifacts/*.md    title, description, kind, related, order
 ```
 

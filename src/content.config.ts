@@ -35,6 +35,8 @@ const projects = defineCollection({
     links: z
       .object({
         live: z.string().url().optional(),
+        // A copy anyone can open, for products that sit behind a sign-in.
+        demo: z.string().url().optional(),
         code: z.string().url().optional(),
         prd: z.string().optional(),
       })
