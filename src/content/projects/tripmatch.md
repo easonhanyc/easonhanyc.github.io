@@ -173,6 +173,13 @@ A link tapped in WhatsApp opens in that app's built-in browser. Google's popup s
 
 The fix ships in two layers: detect those browsers and switch to Google's redirect flow, which needs no popup — and for the ones Google refuses outright, give the user an explicit way out to Safari or Chrome rather than a dead end.
 
+<figure class="shot phone">
+
+![The TripMatch sign-in screen on a phone: a Berkeley-only Google sign-in, with a link below it reading "Stuck on a blank Google page? Open TripMatch in Safari or Chrome"](../../assets/shots/tripmatch-public-phone.png)
+
+<figcaption>The live sign-in screen. The way out sits right under the button, and the note at the bottom says exactly what is collected.</figcaption>
+</figure>
+
 ---
 
 ## 6. How success is measured
