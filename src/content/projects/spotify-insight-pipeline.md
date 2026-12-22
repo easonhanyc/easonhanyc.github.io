@@ -32,6 +32,13 @@ order: 2.5
 
 ---
 
+<figure class="shot">
+
+![The dashboard overview: usability is the recommended focus for next quarter, followed by tiles showing 200,000 reviews classified and $4.70 total spend](../../assets/shots/spotify-overview.png)
+
+<figcaption>The live dashboard opens on the recommendation, with the caveat that makes it provisional right under it.</figcaption>
+</figure>
+
 ## 1. The answer, and how sure it is
 
 The memo recommends **usability**, made up of three problems:
@@ -43,6 +50,13 @@ The memo recommends **usability**, made up of three problems:
 Usability edges out billing and support by **0.8%** on total severity. That margin is small enough that the memo calls its own recommendation **provisional**. It also names what would change the call, and adds a hedge: billing and support grew from 3.8% to 13.9% of reviews year on year, and its biggest single issue is features locked behind Premium.
 
 > A recommendation that wins by under 1% should say so. The memo puts the margin next to the call rather than in a footnote.
+
+<figure class="shot">
+
+![The issue ranking table: premium-only restrictions, ad interruptions, and playback stops or skips are the top three named issues, each with its complaint count and mean severity](../../assets/shots/spotify-ranking.png)
+
+<figcaption>The ranking behind the answer: ten of the 22 issues. The first row is a catch-all for reviews that name no specific problem.</figcaption>
+</figure>
 
 ## 2. Models read; code counts
 
@@ -86,10 +100,17 @@ A ranking is only as good as the labels under it, so I checked them three ways b
 - **A second model checked 2,000 reviews blind.** It agreed on the topic for 82% and on what the reviewer wanted for 92%. Where the two disagreed, every case is counted and sorted by type.
 - **The quotes are real.** Each label comes with a passage copied exactly from the review, and a blind check found that 89% of sampled quotes support all three labels.
 
+<figure class="shot">
+
+![The evaluation tab: agreement with 50 hand labels on the left, and with a second model on 2,000 reviews on the right](../../assets/shots/spotify-evaluation.png)
+
+<figcaption>The checks are public too, including where the models disagreed.</figcaption>
+</figure>
+
 Two deliberate failure tests passed as well: a wrong label planted in a test copy was caught, and 8 of 8 attempts to hijack the model through review text were ignored.
 
 ## 4. Cost was part of the design
 
-The project had a hard **$9.00** budget, so spend was tracked call by call rather than checked afterwards. The estimate made before the final run was $2.32 to $4.55. The final run came to **$2.42**, and the whole project, every test run included, came to **$4.70**.
+The project had a hard **$9.00** budget, so spend was tracked call by call rather than checked afterwards. The estimate made before the final run was $2.32 to $4.55. The final run came to **$2.42** ($2.32 billed, plus $0.10 set aside for 17 calls that never confirmed), and the whole project, every test run included, came to **$4.70**.
 
 The pipeline can also stop and pick up where it left off. During the final run it was interrupted on purpose after about three minutes, with 36,780 reviews saved. The same command resumed without re-sending a single finished review, and completed all 200,000.

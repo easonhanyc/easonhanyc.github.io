@@ -262,6 +262,19 @@ h3{font:600 var(--t-sub)/1.25 var(--f-sans); letter-spacing:-.02em}
 .prose .dg svg{display:block; width:100%; height:auto; max-width:100%}
 .prose .dg figcaption{font-size:var(--t-small); line-height:1.5; color:var(--ink-3); margin-top:16px}
 
+/* Product screenshots: the picture is the panel, so no frame around a frame. */
+.prose > .shot{max-width:none; margin:40px 0}
+.prose .shot p{margin:0}
+.prose .shot img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--rule-strong)}
+.prose .shot figcaption{font-size:var(--t-small); line-height:1.5; color:var(--ink-3); margin-top:12px; max-width:var(--measure)}
+.prose > .shot.phone{max-width:340px}
+/* A desktop screen is unreadable at phone width: keep its size and let it scroll. */
+@media (max-width:700px){
+  .prose .shot:not(.phone) p{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .prose .shot:not(.phone) img{width:720px; max-width:none}
+  .prose .shot:not(.phone) figcaption::before{content:"Scroll the picture sideways. "; color:var(--accent)}
+}
+
 /* A 700-wide viewBox squeezed into a phone-width column renders its
    labels at about 5px. Below 700px the figure keeps its own size and the
    reader swipes it, the same trade .tablewrap makes for tables. */
