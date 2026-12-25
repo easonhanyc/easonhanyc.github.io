@@ -52,7 +52,8 @@ const liveHost = Astro.site?.hostname ?? '';
        Nothing loads until a site code is set in src/lib/site.ts. -->
   {logCode && (
     <script is:inline define:vars={{ logCode, liveHost }}>
-      if (location.hostname === liveHost) {
+      // Automated browsers (tests, screenshots, AI assistants) are never counted.
+      if (location.hostname === liveHost && !navigator.webdriver) {
         var tag = new URLSearchParams(location.search).get('from');
         window.goatcounter = { referrer: function () { return tag || document.referrer; } };
         var s = document.createElement('script');
