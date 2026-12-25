@@ -143,11 +143,16 @@ src/
 
 ## Visitor log
 
-The site can count visits without cookies (GoatCounter). It is off until a site code is set in
+The site can count visits without cookies (GoatCounter). It is on only while a site code is set in
 [`src/lib/site.ts`](src/lib/site.ts); with no code, no script loads and the footer says nothing
 about it. Once on, it records each visit, the pages viewed, where the visit came from, and three
 actions: a tap on the rides board, a click into a featured case study, and a click on the email
 address. It runs on the live site only, never on local builds.
+
+Other people's automated browsers (AI agents, bots) are counted too, with `automated-browser` as
+where they came from. GoatCounter's server still hides those that name themselves as bots or come
+from large cloud providers, and bots that don't run JavaScript never reach the counter. A browser
+with `easonhan-site-check` in its user agent is the owner's own and is not counted.
 
 To see which application a visit came from, send each one its own link, for example
 `https://easonhanyc.github.io/?from=acme-apm`. The page ignores the tag; the log records it.

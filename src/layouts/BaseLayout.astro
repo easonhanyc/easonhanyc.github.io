@@ -52,14 +52,27 @@ const liveHost = Astro.site?.hostname ?? '';
        Nothing loads until a site code is set in src/lib/site.ts. -->
   {logCode && (
     <script is:inline define:vars={{ logCode, liveHost }}>
-      // Automated browsers (tests, screenshots, AI assistants) are never counted.
-      if (location.hostname === liveHost && !navigator.webdriver) {
+      // The owner's own assistant and tests carry this marker and are not counted.
+      if (location.hostname === liveHost && !/easonhan-site-check/.test(navigator.userAgent)) {
         var tag = new URLSearchParams(location.search).get('from');
-        window.goatcounter = { referrer: function () { return tag || document.referrer; } };
+        // Other automated browsers (AI agents, bots) are counted, under their own
+        // label. The counter would normally flag them and leave them out.
+        var agent = navigator.webdriver === true;
+        window.goatcounter = {
+          no_onload: agent,
+          referrer: function () {
+            return agent ? 'automated-browser' + (tag ? '_' + tag : '') : tag || document.referrer;
+          },
+        };
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://gc.zgo.at/count.js';
         s.setAttribute('data-goatcounter', 'https://' + logCode + '.goatcounter.com/count');
+        if (agent) s.onload = function () {
+          var gc = window.goatcounter, data = gc.get_data;
+          gc.get_data = function (v) { var d = data(v); d.b = 0; return d; };
+          gc.count();
+        };
         document.head.appendChild(s);
         // Three actions are logged by name: any element carrying data-log.
         document.addEventListener('click', function (e) {
