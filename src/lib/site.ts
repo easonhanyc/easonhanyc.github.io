@@ -14,7 +14,7 @@
  * The page ignores the tag; the log records it as where the visit came from.
  */
 export const visitorLog = {
-  goatcounter: '',
+  goatcounter: 'easonhan',
 };
 
 export const contact = {

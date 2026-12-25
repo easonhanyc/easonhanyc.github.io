@@ -70,7 +70,8 @@ const bad = (m) => { console.log('  ✗ ' + m); fail++; };
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
   const np = await ctx.newPage();
   await np.route('**://fonts.g*/**', (r) => r.abort());
-  await np.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  // 'load', not 'domcontentloaded': with scripts off, the latter can fire before the stylesheet applies
+  await np.goto(BASE + '/', { waitUntil: 'load' });
   const nojs = await np.evaluate(() => ({
     buttons: [...document.querySelectorAll('[data-board] button')].filter((b) => getComputedStyle(b).display !== 'none').length,
     rides: [...document.querySelectorAll('[data-board] li')].filter((li) => li.offsetHeight > 0).length,
